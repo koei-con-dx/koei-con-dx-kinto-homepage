@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K52VMKP7');</script>
+    <!-- End Google Tag Manager -->
+    <title>kintone（キントーン）の基本：ポータル・スペース・アプリ・スレッドの役割を解説 | コラム | 株式会社興栄コンサルタント</title>
+    <meta name="description" content="kintone（キントーン）にログインすると最初に表示される「ポータル」。お知らせ・通知・スペース・アプリの4つの項目と、ポータルとスペースの関係、スレッド・アプリとのつながりを画面付きで解説します。">
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../images/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../../images/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../images/favicon-16x16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="../../images/koei-icon-512.png" sizes="192x192 512x512">
+    <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/common.css">
+
+    <style>
+        /* ==================== ヒーローセクション ==================== */
+        .column-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #004080 60%, var(--mid-blue) 100%);
+            padding: 120px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .column-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 203, 5, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .column-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 90, 156, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .column-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(255, 203, 5, 0.2);
+            border: 1px solid rgba(255, 203, 5, 0.4);
+            border-radius: 30px;
+            color: var(--kintone-yellow);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .column-hero h1 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .column-hero h1 .highlight {
+            color: var(--kintone-yellow);
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .hero-meta i {
+            margin-right: 6px;
+        }
+
+        /* ==================== パンくず ==================== */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ==================== 記事本文 ==================== */
+        .article-body {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 0 32px;
+        }
+
+        .article-body p {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text-gray);
+            margin-bottom: 36px;
+        }
+
+        .article-body p strong {
+            color: var(--navy);
+        }
+
+        /* ==================== リード文 ==================== */
+        .lead-text {
+            font-size: 17px !important;
+            color: var(--text-gray);
+            line-height: 2.1 !important;
+            padding: 40px 32px;
+            background: var(--white);
+            border-radius: 12px;
+            border-left: 5px solid var(--kintone-yellow);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 36px !important;
+        }
+
+        /* ==================== セクション見出し ==================== */
+        .article-body h2 {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--white);
+            background: var(--navy);
+            margin-top: 72px;
+            margin-bottom: 40px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.5;
+        }
+
+        .article-body h2 i {
+            color: var(--kintone-yellow);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .article-body h3 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-left: 16px;
+            border-left: 4px solid var(--kintone-yellow);
+            line-height: 1.6;
+        }
+
+        /* ==================== kintone定義カード ==================== */
+        .definition-card {
+            background: linear-gradient(135deg, var(--pale-yellow) 0%, #FFF4CC 100%);
+            border-radius: 16px;
+            padding: 52px 40px;
+            margin: 32px 0 40px;
+            text-align: center;
+            border: 2px solid rgba(255, 203, 5, 0.3);
+        }
+
+        .definition-card .definition-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .definition-card .definition-text {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .definition-card .definition-text .em {
+            background: linear-gradient(transparent 60%, var(--kintone-yellow) 60%);
+            padding: 0 4px;
+        }
+
+        /* ==================== 実績バー ==================== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 32px 0 40px;
+        }
+
+        .stat-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid var(--mid-blue);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--mid-blue);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .stat-number span {
+            font-size: 16px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* ==================== 活用事例カード ==================== */
+        .use-case-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 0;
+            margin: 32px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .use-case-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 28px;
+            background: var(--light-gray);
+            border-bottom: 3px solid var(--kintone-yellow);
+        }
+
+        .use-case-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .use-case-icon.excel { background: linear-gradient(135deg, #217346, #33a06f); }
+        .use-case-icon.workflow { background: linear-gradient(135deg, var(--accent-orange), #ff8f5e); }
+        .use-case-icon.report { background: linear-gradient(135deg, var(--mid-blue), #3399cc); }
+
+        .use-case-header h4 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.5;
+        }
+
+        .use-case-body {
+            padding: 28px;
+        }
+
+        .use-case-body p {
+            margin-bottom: 20px;
+        }
+
+        /* Before/After 比較 */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: stretch;
+            margin: 20px 0 8px;
+        }
+
+        .comparison-box {
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .comparison-box.before {
+            background: #FFF0F0;
+            border: 1px solid #FFD4D4;
+        }
+
+        .comparison-box.after {
+            background: #F0FFF4;
+            border: 1px solid #C3E6CB;
+        }
+
+        .comparison-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .before .comparison-label {
+            background: var(--cat-red);
+            color: var(--white);
+        }
+
+        .after .comparison-label {
+            background: var(--cat-green);
+            color: var(--white);
+        }
+
+        .comparison-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--mid-blue);
+        }
+
+        .comparison-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .comparison-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        .comparison-list li i {
+            margin-top: 3px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+
+        .before .comparison-list li i { color: var(--cat-red); }
+        .after .comparison-list li i { color: var(--cat-green); }
+
+        /* ==================== メリット一覧テーブル ==================== */
+        .merit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .merit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .merit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--pale-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .merit-text h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .merit-text p {
+            font-size: 13px !important;
+            line-height: 1.7 !important;
+            color: var(--text-gray);
+            margin-bottom: 0 !important;
+        }
+
+        /* ==================== 料金ノート ==================== */
+        .price-note {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px 28px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 2px solid var(--kintone-yellow);
+            margin: 32px 0;
+        }
+
+        .price-note-icon {
+            font-size: 36px;
+            color: var(--kintone-yellow);
+            flex-shrink: 0;
+        }
+
+        .price-note-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+
+        .price-note-text strong {
+            color: var(--navy);
+        }
+
+        /* ==================== ポイントボックス ==================== */
+        .point-box {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF4CC 100%);
+            border-radius: 16px;
+            padding: 36px;
+            margin: 40px 0;
+            border-left: 5px solid var(--accent-orange);
+        }
+
+        .point-box h4 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .point-box p {
+            margin-bottom: 0 !important;
+            font-size: 15px;
+        }
+
+        /* ==================== CTA ボックス ==================== */
+        .inline-cta {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 48px 0 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--accent-orange);
+        }
+
+        .inline-cta h3 {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 16px;
+            border: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        .inline-cta p {
+            font-size: 15px;
+            color: var(--text-gray);
+            margin-bottom: 12px !important;
+        }
+
+        .inline-cta .worry-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .inline-cta .worry-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 2;
+        }
+
+        .inline-cta .worry-list li i {
+            color: var(--accent-orange);
+            flex-shrink: 0;
+        }
+
+        .inline-cta .cta-buttons {
+            margin-top: 8px;
+        }
+
+        /* ==================== 戻るリンク ==================== */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--mid-blue);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 40px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--light-gray);
+        }
+
+        /* ==================== レスポンシブ ==================== */
+        @media (max-width: 768px) {
+            .column-hero {
+                padding: 120px 0 50px;
+            }
+
+            .column-hero h1 {
+                font-size: 22px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .article-body {
+                padding: 40px 0;
+            }
+
+            .article-body h2 {
+                font-size: 17px;
+                padding: 14px 18px;
+                margin-top: 40px;
+                margin-bottom: 24px;
+            }
+
+            .article-body h3 {
+                font-size: 16px;
+            }
+
+            .article-body p {
+                font-size: 14px;
+            }
+
+            .lead-text {
+                font-size: 15px !important;
+                padding: 24px;
+            }
+
+            .definition-card {
+                padding: 28px 20px;
+            }
+
+            .definition-card .definition-text {
+                font-size: 17px;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .comparison-arrow {
+                transform: rotate(90deg);
+                padding: 4px 0;
+            }
+
+            .merit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-note {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .point-box {
+                padding: 24px 20px;
+            }
+
+            .inline-cta {
+                padding: 28px 20px;
+            }
+
+            .inline-cta h3 {
+                font-size: 18px;
+            }
+
+            .use-case-header {
+                padding: 18px 20px;
+            }
+
+            .use-case-header h4 {
+                font-size: 16px;
+            }
+
+            .use-case-body {
+                padding: 20px;
+            }
+
+            .use-case-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+        }
+
+        /* ==================== 装飾イラスト（余白に散りばめ） ==================== */
+        .article-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deco-icon {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.13;
+        }
+
+        @media (max-width: 1100px) {
+            .deco-icon { display: none; }
+        }
+
+        .article-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        /* ==================== 比較・データテーブル ==================== */
+        .article-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .article-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .article-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            background: var(--white);
+        }
+
+        .article-table tr:last-child td { border-bottom: none; }
+        .article-table tr:nth-child(even) td { background: #FAFBFC; }
+
+        @media (max-width: 768px) {
+            .article-table th, .article-table td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body class="type-legacy">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K52VMKP7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- ==================== ヘッダー ==================== -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../../index.html" class="logo-link" aria-label="株式会社興栄コンサルタント">
+                    <img src="../../images/ロゴ_color_文字下.png" alt="興栄コンサルタント" class="logo-image" loading="eager" fetchpriority="high" decoding="async">
+                    <span class="logo-text">株式会社興栄コンサルタント</span>
+                </a>
+                <span class="logo-badge">サイボウズオフィシャルパートナー</span>
+            </div>
+
+            <nav class="nav" aria-label="メインナビゲーション">
+                <ul class="nav-menu">
+                    <li class="has-dropdown">
+                        <a href="#" class="nav-link">サービス内容 <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../../private/index.html">民間企業様向け</a></li>
+                            <li><a href="../../construction/index.html" class="dropdown-sub"><span aria-hidden="true">└ </span>建設業向け</a></li>
+                            <li><a href="../../public/index.html">自治体様向け</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../../cases/index.html" class="nav-link">導入事例</a></li>
+                    <li><a href="../../column/index.html" class="nav-link active">コラム</a></li>
+                    <li><a href="../../events/index.html" class="nav-link">イベント</a></li>
+                    <li><a href="../../company/index.html" class="nav-link">会社概要</a></li>
+                </ul>
+
+                <div class="nav-buttons">
+                    <a href="../../index.html#download" class="btn btn-secondary btn-header">資料DL</a>
+                    <a href="../../contact/index.html" class="btn btn-contact btn-header">お問い合わせ</a>
+                </div>
+            </nav>
+
+            <div class="hamburger" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ヒーローセクション ==================== -->
+    <section class="column-hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">ホーム</a>
+                <span>&gt;</span>
+                <a href="../index.html">コラム</a>
+                <span>&gt;</span>
+                kintoneの基本
+            </nav>
+
+            <h1><span class="highlight">kintone（キントーン）</span>の基本<span class="hero-subtitle">ポータル・スペース・アプリ・スレッドの役割を解説</span></h1>
+            <div class="hero-meta">
+                <span><i class="fas fa-calendar-alt"></i>2026.12.01</span>
+                <span><i class="fas fa-clock"></i>読了目安 3分</span>
+                <span class="hero-badge">kintone入門</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 記事本文 ==================== -->
+    <section class="section article-section">
+        <!-- 装飾イラスト（PCのみ表示、余白部分にランダム配置） -->
+        <i class="deco-icon fas fa-users" style="top: 80px; left: 4%; font-size: 70px; color: var(--kintone-yellow); transform: rotate(-15deg);"></i>
+        <i class="deco-icon fas fa-comments" style="top: 380px; right: 3%; font-size: 90px; color: var(--mid-blue); transform: rotate(20deg);"></i>
+        <i class="deco-icon fas fa-folder-open" style="top: 720px; left: 2%; font-size: 60px; color: var(--accent-orange); transform: rotate(-10deg);"></i>
+        <i class="deco-icon fas fa-thumbtack" style="top: 1080px; right: 4%; font-size: 80px; color: var(--cat-purple); transform: rotate(15deg);"></i>
+        <i class="deco-icon fas fa-layer-group" style="top: 1480px; left: 3%; font-size: 75px; color: var(--cat-green); transform: rotate(-25deg);"></i>
+        <i class="deco-icon fas fa-lightbulb" style="top: 1880px; right: 2%; font-size: 65px; color: var(--kintone-yellow); transform: rotate(10deg);"></i>
+        <i class="deco-icon fas fa-paper-plane" style="top: 2280px; left: 4%; font-size: 70px; color: var(--accent-orange); transform: rotate(25deg);"></i>
+        <i class="deco-icon fas fa-thumbs-up" style="top: 2680px; right: 3%; font-size: 85px; color: var(--cat-green); transform: rotate(-15deg);"></i>
+        <i class="deco-icon fas fa-chart-line" style="top: 3080px; left: 2%; font-size: 70px; color: var(--mid-blue); transform: rotate(-10deg);"></i>
+        <i class="deco-icon fas fa-star" style="top: 3380px; right: 4%; font-size: 60px; color: var(--kintone-yellow); transform: rotate(15deg);"></i>
+
+        <div class="container">
+            <div class="article-body">
+
+                <!-- リード文 -->
+                <p class="lead-text">
+                    <span style="color: var(--red); font-weight: 900;">kintone（キントーン）にログインすると、最初に表示されるのが「ポータル」です。</span><br><br>
+                    ポータルやスペースの役割と、<strong>アプリ・スレッドとのつながり</strong>を紹介します。
+                </p>
+
+                <figure style="max-width: 960px; margin: 0 auto 32px; text-align: center;">
+                    <img src="../../images/column/kintone-basics-portal.png" alt="お知らせ、通知、スペース、アプリの位置を示したkintoneのポータル画面" width="968" height="516" style="width: 100%; height: auto; border-radius: 8px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                </figure>
+
+                <!-- ==================== ポータル画面で見る４つの項目 ==================== -->
+                <h2><i class="fas fa-th-large"></i> ポータル画面で見る４つの項目</h2>
+
+                <p>
+                    上の画面の番号に沿って、ポータルでよく使う４つの項目を見ていきましょう。
+                </p>
+
+                <table class="article-table">
+                    <thead>
+                        <tr>
+                            <th style="background: var(--kintone-yellow); color: var(--navy); width: 30%;">画面の項目</th>
+                            <th style="background: var(--kintone-yellow); color: var(--navy);">何ができる？</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="font-weight: 700; color: var(--navy);">① お知らせ</td><td>行事の日程や業務ルールなど、社員に向けた案内を確認できます。</td></tr>
+                        <tr><td style="font-weight: 700; color: var(--navy);">② 通知</td><td>自分宛てのコメントや、フォローしているスレッドの更新などを確認できます。</td></tr>
+                        <tr><td style="font-weight: 700; color: var(--navy);">③ スペース</td><td>部署やプロジェクトのスペースを開けます。</td></tr>
+                        <tr><td style="font-weight: 700; color: var(--navy);">④ アプリ</td><td>日報や案件管理など、業務で使うアプリを開けます。</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- ==================== ポータルとスペースの関係 ==================== -->
+                <h2><i class="fas fa-building"></i> ポータルとスペースの関係</h2>
+
+                <p>
+                    kintone全体をマンションにたとえると、<strong>ポータルはエントランス、スペースは部屋の一室</strong>です。入口でお知らせを確認してから、必要に応じて自分の部署やプロジェクトの部屋に入ります。
+                </p>
+
+                <figure style="max-width: 760px; margin: 0 auto 32px; text-align: center;">
+                    <img src="../../images/column/kintone-basics-mansion.png" alt="ポータルをマンションのエントランス、スペースを部屋の一室にたとえた図" width="2048" height="1148" style="width: 100%; height: auto; border-radius: 8px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                </figure>
+
+                <p>
+                    ポータルの「スペース」欄から、部署やプロジェクトのスペースを開けます。<br>
+                    スペースは、<strong>チームで使うアプリや、メンバー同士のやり取りを「スレッド」でまとめる</strong>ことができます。
+                </p>
+
+                <figure style="max-width: 960px; margin: 0 auto 32px; text-align: center;">
+                    <img src="../../images/column/kintone-basics-space.png" alt="総務部スペースの画面例。①スレッドでは、お知らせを投稿したり、コメントで話し合ったりできます。②アプリは業務でよく使うアプリをまとめて一覧から開けます。" width="1960" height="844" style="width: 100%; height: auto; border-radius: 8px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                </figure>
+
+                <h3><i class="fas fa-comments" style="color: var(--kintone-yellow); margin-right: 8px;"></i>① スレッドで連絡や話し合いをする</h3>
+                <p>
+                    <strong>スレッド</strong>は、スペースの中にある伝言板のようなものです。メンバーにお知らせを投稿したり、コメントを通じて話し合ったりできます。
+                </p>
+
+                <h3><i class="fas fa-layer-group" style="color: var(--kintone-yellow); margin-right: 8px;"></i>② スペースでアプリをまとめる</h3>
+                <p>
+                    <strong>アプリ</strong>は、業務ごとの情報をまとめて管理するための仕組みです。ポータルから直接開くことも、スペースにまとめられたアプリを開くこともできます。よく使うアプリを同じスペースにまとめておくと、<strong>必要なアプリをひとつの場所から開けます。</strong>
+                </p>
+
+                <!-- ==================== まとめ ==================== -->
+                <h2><i class="fas fa-check-circle"></i> まとめ</h2>
+
+                <p>
+                    ポータルはkintoneの入口、スペースはチームで使うアプリやスレッドをまとめる場所です。業務の情報はそれぞれのアプリに記録し、メンバーへの連絡や話し合いにスレッドを使います。<strong>この４つの役割を押さえておくと、kintoneで目的に合った場所を見つけやすくなります。</strong>
+                </p>
+
+                <p style="text-align: center; font-size: 17px; font-weight: 700; color: var(--navy); margin: 48px 0 32px; padding: 14px 24px; background: linear-gradient(135deg, var(--pale-yellow) 0%, #FFF4CC 100%); border-radius: 12px;">
+                    kintoneの使い始めから社内への定着まで、<strong class="company-name-badge">㈱興栄コンサルタント</strong>がサポートします。
+                </p>
+
+                <!-- ==================== 関連コラム ==================== -->
+                <div style="margin: 80px 0 80px;">
+                    <h3 class="related-heading">あわせて読みたい</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <a href="../kintone-what-can-it-do/index.html" style="text-decoration: none; color: inherit; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.2s;">
+                            <img src="../../images/column/column-what-can-it-do.png" alt="結局、kintoneで何ができるの？" style="width: 100%; height: 140px; object-fit: cover; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                            <div style="padding: 16px;">
+                                <p style="font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.5; margin: 0;">結局、kintoneで何ができるの？</p>
+                            </div>
+                        </a>
+                        <a href="../kintone-access-permission/index.html" style="text-decoration: none; color: inherit; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.2s;">
+                            <img src="../../images/column/column-access-permission.png" alt="kintoneのアクセス権機能" style="width: 100%; height: 140px; object-fit: cover; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                            <div style="padding: 16px;">
+                                <p style="font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.5; margin: 0;">kintoneのアクセス権機能を解説</p>
+                            </div>
+                        </a>
+                        <a href="../kintone-space/index.html" style="text-decoration: none; color: inherit; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.2s;">
+                            <img src="../../images/column/column-space.png" alt="kintoneのスペース機能" style="width: 100%; height: 140px; object-fit: cover; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                            <div style="padding: 16px;">
+                                <p style="font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.5; margin: 0;">kintoneのスペース機能を解説</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 戻るリンク -->
+                <a href="../index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> コラム一覧に戻る
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA セクション ==================== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>kintone導入に関するご相談はお気軽に</h2>
+            <p>業務改善の第一歩を一緒に踏み出しましょう</p>
+            <div class="cta-buttons">
+                <a href="../../contact/index.html" class="btn btn-primary" style="background: var(--kintone-yellow); color: var(--navy);">お問い合わせ</a>
+                <a href="../../index.html#download" class="btn btn-secondary">サービス資料請求</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== フッター ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">株式会社興栄コンサルタント</div>
+                    <p class="footer-desc">
+                        kintone導入・活用支援を通じて、<br>
+                        民間企業・自治体の業務改善を支援しています。
+                    </p>
+                </div>
+                <nav class="footer-nav" aria-label="フッターナビゲーション">
+                    <a href="../../news/index.html">News</a>
+                    <div style="display: inline; margin: 0 10px; color: #999;">サービス内容：</div>
+                    <a href="../../private/index.html">民間企業様向け</a>
+                    <a href="../../public/index.html">自治体様向け</a>
+                    <a href="../../cases/index.html">導入事例</a>
+                    <a href="../../column/index.html">コラム</a>
+                    <a href="../../events/index.html">イベント</a>
+                    <a href="../../company/index.html">会社概要</a>
+                    <a href="../../contact/index.html">お問い合わせ</a>
+                    <a href="../../index.html#download">資料ダウンロード</a>
+                    <a href="../../privacy/index.html">プライバシーポリシー</a>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 株式会社興栄コンサルタント All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ハンバーガーメニュー
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('.nav');
+
+        hamburger?.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
