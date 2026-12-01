@@ -718,6 +718,12 @@
                 font-size: 13px;
             }
         }
+
+        /* PCのみ改行（スマホは自然折り返し） */
+        .br-pc { display: inline; }
+        @media (max-width: 768px) {
+            .br-pc { display: none; }
+        }
     </style>
 </head>
 <body class="type-legacy">
@@ -833,7 +839,7 @@
                 <h2><i class="fas fa-building"></i> ポータルとスペースの関係</h2>
 
                 <p>
-                    kintone全体をマンションにたとえると、<strong>ポータルはエントランス、スペースは部屋の一室</strong>です。入口でお知らせを確認してから、必要に応じて自分の部署やプロジェクトの部屋に入ります。
+                    kintone全体をマンションにたとえると、<strong>ポータルはエントランス、スペースは部屋の一室</strong>です。<br class="br-pc">入口でお知らせを確認してから、必要に応じて自分の部署やプロジェクトの部屋に入ります。
                 </p>
 
                 <figure style="max-width: 760px; margin: 0 auto 32px; text-align: center;">
