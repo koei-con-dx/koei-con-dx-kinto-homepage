@@ -78,6 +78,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://koei-con-dx.jp/news/year-end-holidays-2026/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://koei-con-dx.jp/news/carsharing-kakehashi-driver/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>yearly</changefreq>
