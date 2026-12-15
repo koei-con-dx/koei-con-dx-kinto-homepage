@@ -83,6 +83,7 @@
         
         .column-card.show {
             display: block;
+            height: 100%;  /* 同じ行のカードの高さを揃える */
         }
         
         .column-card:hover {
@@ -158,6 +159,10 @@
         .column-thumbnail.ai {
             background: linear-gradient(135deg, var(--cat-purple) 0%, #BA68C8 100%);
         }
+
+        .column-thumbnail.news {
+            background: linear-gradient(135deg, var(--mid-blue) 0%, #3399cc 100%);
+        }
         
         .column-content {
             padding: 25px;
@@ -194,6 +199,11 @@
         
         .tag-ai {
             background: var(--cat-purple);
+            color: var(--white);
+        }
+
+        .tag-news {
+            background: #0E8C99;
             color: var(--white);
         }
         
@@ -318,6 +328,20 @@
                     </article>
                 </a>
 
+                <!-- 最新情報：【速報】外部公開フォーム -->
+                <a href="kintone-external-form/index.html" style="text-decoration: none;">
+                    <article class="column-card show" data-category="news">
+                        <div class="column-thumbnail news">
+                            <img src="../images/column/column-kintone-external-form.png" alt="kintoneの基本機能に外部公開フォームが追加されました（先行利用版）" width="720" height="405" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <div class="column-content">
+                            <span class="column-tag tag-news">最新情報</span>
+                            <h3 class="column-title">kintoneの基本機能に外部公開フォームが追加されました（先行利用版）</h3>
+                            <p class="column-date">2026.12.14</p>
+                        </div>
+                    </article>
+                </a>
+
                 <!-- kintone入門：kintoneの基本（ポータル・スペース・アプリ・スレッド） -->
                 <a href="kintone-portal/index.html" style="text-decoration: none;">
                     <article class="column-card show" data-category="intro">
@@ -339,7 +363,7 @@
                             <img src="../images/column/column-ai-process-management.jpg" alt="申請・承認フローをAIで設定！" width="720" height="405" loading="eager" fetchpriority="high" decoding="async">
                         </div>
                         <div class="column-content">
-                            <span class="column-tag" style="background: var(--red); color: var(--white);">AI活用</span>
+                            <span class="column-tag" style="background: #E5575B; color: var(--white);">AI活用</span>
                             <h3 class="column-title">申請・承認フローをAIで設定！<br>kintoneのプロセス管理設定AIを使ってみました</h3>
                             <p class="column-date">2026.11.04</p>
                         </div>
@@ -353,7 +377,7 @@
                             <img src="../images/column/column-ai-thread-summary.jpg" alt="長いスレッドをAIで要約！" width="720" height="405" loading="eager" fetchpriority="high" decoding="async">
                         </div>
                         <div class="column-content">
-                            <span class="column-tag" style="background: var(--red); color: var(--white);">AI活用</span>
+                            <span class="column-tag" style="background: #E5575B; color: var(--white);">AI活用</span>
                             <h3 class="column-title">長いスレッドをAIで要約！<br>kintoneのスレッド要約AIを使ってみました</h3>
                             <p class="column-date">2026.08.17</p>
                         </div>
@@ -367,7 +391,7 @@
                             <img src="../images/column/column-ai-app-builder.jpg" alt="kintone×AIでつくる備品管理アプリ" width="720" height="405" loading="eager" decoding="async" loading="eager" fetchpriority="high" decoding="async">
                         </div>
                         <div class="column-content">
-                            <span class="column-tag" style="background: var(--red); color: var(--white);">AI活用</span>
+                            <span class="column-tag" style="background: #E5575B; color: var(--white);">AI活用</span>
                             <h3 class="column-title">kintoneのアプリ作成AIで備品管理アプリを作ってみました</h3>
                             <p class="column-date">2026.07.16</p>
                         </div>
