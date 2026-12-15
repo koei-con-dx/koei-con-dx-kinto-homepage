@@ -140,6 +140,68 @@
             flex-shrink: 0;
         }
 
+        /* ==================== イベントレポート（写真付きカード） ==================== */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .report-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .report-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .report-card-body {
+            padding: 22px 25px 25px;
+        }
+
+        .report-card-date {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+
+        .report-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1199px) {
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
         /* ==================== セクション間スペース ==================== */
         .events-block {
             margin-bottom: 64px;
@@ -241,26 +303,34 @@
             <div class="events-block">
                 <h2 class="events-section-title">イベントレポート</h2>
 
-                <div class="event-list event-list--report">
-                    <a href="social-welfare-2026-10-report/index.html" class="event-list-item">
-                        <span class="event-date">2026.10.20</span>
-                        <span class="event-title">第2回【kintone×社会福祉協議会】社会福祉協議会職員限定のユーザー交流会を開催しました</span>
-                        <i class="fas fa-chevron-right event-arrow"></i>
+                <div class="report-grid">
+                    <a href="social-welfare-2026-10-report/index.html" class="report-card">
+                        <img src="social-welfare-2026-10-report/list-thumb.jpg" width="720" height="405" alt="グループワークで課題を話し合う会場の様子" loading="eager" decoding="async">
+                        <div class="report-card-body">
+                            <p class="report-card-date">2026.10.20</p>
+                            <p class="report-card-title">第2回【kintone×社会福祉協議会】社会福祉協議会職員限定のユーザー交流会を開催しました</p>
+                        </div>
                     </a>
-                    <a href="social-welfare-seminar-2026-08/index.html" class="event-list-item">
-                        <span class="event-date">2026.08.25</span>
-                        <span class="event-title">先進社協に学ぶ、通常業務をラクにするkintone超活用術セミナーを開催しました</span>
-                        <i class="fas fa-chevron-right event-arrow"></i>
+                    <a href="social-welfare-seminar-2026-08/index.html" class="report-card">
+                        <img src="social-welfare-seminar-2026-08/list-thumb.jpg" width="720" height="405" alt="満席のセミナー会場を後方から写した様子" loading="eager" decoding="async">
+                        <div class="report-card-body">
+                            <p class="report-card-date">2026.08.25</p>
+                            <p class="report-card-title">先進社協に学ぶ、通常業務をラクにするkintone超活用術セミナーを開催しました</p>
+                        </div>
                     </a>
-                    <a href="kintone-meetup-2026-08/index.html" class="event-list-item">
-                        <span class="event-date">2026.08.18</span>
-                        <span class="event-title">自治体職員限定のkintone交流会を開催しました</span>
-                        <i class="fas fa-chevron-right event-arrow"></i>
+                    <a href="kintone-meetup-2026-08/index.html" class="report-card">
+                        <img src="kintone-meetup-2026-08/list-thumb.jpg" width="720" height="405" alt="交流会の会場の様子" loading="eager" decoding="async">
+                        <div class="report-card-body">
+                            <p class="report-card-date">2026.08.18</p>
+                            <p class="report-card-title">自治体職員限定のkintone交流会を開催しました</p>
+                        </div>
                     </a>
-                    <a href="social-welfare-2025/index.html" class="event-list-item">
-                        <span class="event-date">2025.10.31</span>
-                        <span class="event-title">【kintone×社会福祉協議会】社会福祉協議会職員限定のユーザー交流会</span>
-                        <i class="fas fa-chevron-right event-arrow"></i>
+                    <a href="social-welfare-2025/index.html" class="report-card">
+                        <img src="social-welfare-2025/list-thumb.jpg" width="720" height="405" alt="交流会の参加者の集合写真" loading="eager" decoding="async">
+                        <div class="report-card-body">
+                            <p class="report-card-date">2025.10.31</p>
+                            <p class="report-card-title">【kintone×社会福祉協議会】社会福祉協議会職員限定のユーザー交流会</p>
+                        </div>
                     </a>
                 </div>
 
