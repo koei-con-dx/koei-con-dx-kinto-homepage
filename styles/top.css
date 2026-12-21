@@ -1370,17 +1370,125 @@ body.page-top {
     margin-top: 24px;
 }
 
-/* 公式Xへのリンク（News一覧リンクの下に1行で置く） */
-.t-news-side .t-news-x {
-    display: flex;
-    width: fit-content;
-    margin-top: 14px;
+/* 公式Xアカウントのカード（新着情報一覧の下・一覧と左端をそろえる） */
+.t-news {
+    row-gap: 40px;
 }
 
-.t-news-x svg {
-    width: 12px;
-    height: 12px;
+.t-xcard {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 28px;
+    background: #FFFFFF;
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: var(--t-shadow-sm);
+}
+
+.t-xcard-avatar {
+    width: 64px;
+    height: 64px;
+    padding: 7px;
+    border: 1px solid var(--t-line);
+    border-radius: 50%;
+    background: #FFFFFF;
+    object-fit: contain;
+}
+
+.t-xcard-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--t-muted);
+}
+
+.t-xcard-label svg {
+    width: 11px;
+    height: 11px;
     fill: currentColor;
+}
+
+.t-xcard-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--t-navy);
+}
+
+.t-xcard-handle {
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--t-muted);
+}
+
+.t-xcard-desc {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--t-text);
+}
+
+.t-xcard-follow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: #0F1419;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.t-xcard-follow:hover {
+    opacity: 0.82;
+}
+
+.t-xcard-follow svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+@media (max-width: 1199px) {
+    .t-xcard {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .t-xcard {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .t-xcard-avatar {
+        width: 52px;
+        height: 52px;
+        padding: 6px;
+    }
+
+    .t-xcard-handle {
+        display: block;
+        margin-left: 0;
+    }
+
+    .t-xcard-follow {
+        grid-column: 1 / -1;
+    }
 }
 
 .t-news-list {
