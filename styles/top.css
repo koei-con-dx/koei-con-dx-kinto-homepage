@@ -580,6 +580,11 @@ body.page-top {
     color: var(--t-navy-900);
 }
 
+/* 見出しの改行はPCでは使わず1行に。1199px以下では「オフィシャル」の後で改行 */
+.t-trust-br {
+    display: none;
+}
+
 .t-trust-badge-text p {
     margin-top: 10px;
     font-size: 15px;
@@ -647,6 +652,10 @@ body.page-top {
 
     .t-trust-badge-text h2 {
         font-size: 18px;
+    }
+
+    .t-trust-br {
+        display: inline;
     }
 }
 
