@@ -1370,22 +1370,33 @@ body.page-top {
     margin-top: 24px;
 }
 
-/* 公式Xアカウントのカード（新着情報一覧の下・一覧と左端をそろえる） */
-.t-news {
-    row-gap: 40px;
-}
-
+/* 公式Xアカウントのカード（新着情報の下・中央。カード全体がXへのリンク） */
 .t-xcard {
-    grid-column: 2;
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr) auto;
     align-items: center;
     gap: 22px;
-    padding: 24px 28px;
+    max-width: 820px;
+    margin: 64px auto 0;
+    padding: 22px 28px;
     background: #FFFFFF;
     border: 1px solid var(--t-line);
     border-radius: var(--t-radius);
     box-shadow: var(--t-shadow-sm);
+    color: var(--t-ink);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.t-xcard:hover {
+    transform: translateY(-2px);
+    border-color: #C9D3E0;
+    box-shadow: var(--t-shadow-lg);
+}
+
+.t-xcard:focus-visible {
+    outline: 3px solid var(--t-yellow);
+    outline-offset: 3px;
 }
 
 .t-xcard-avatar {
@@ -1398,11 +1409,15 @@ body.page-top {
     object-fit: contain;
 }
 
+.t-xcard-body {
+    display: block;
+}
+
 .t-xcard-label {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1416,6 +1431,7 @@ body.page-top {
 }
 
 .t-xcard-name {
+    display: block;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.5;
@@ -1430,7 +1446,8 @@ body.page-top {
 }
 
 .t-xcard-desc {
-    margin-top: 4px;
+    display: block;
+    margin-top: 2px;
     font-size: 14px;
     line-height: 1.7;
     color: var(--t-text);
@@ -1441,19 +1458,18 @@ body.page-top {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 24px;
+    padding: 12px 26px;
     border-radius: 999px;
     background: #0F1419;
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 700;
     white-space: nowrap;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
-.t-xcard-follow:hover {
-    opacity: 0.82;
+.t-xcard:hover .t-xcard-follow {
+    background: #272C30;
 }
 
 .t-xcard-follow svg {
@@ -1462,16 +1478,11 @@ body.page-top {
     fill: currentColor;
 }
 
-@media (max-width: 1199px) {
-    .t-xcard {
-        grid-column: auto;
-    }
-}
-
 @media (max-width: 767px) {
     .t-xcard {
         grid-template-columns: 52px minmax(0, 1fr);
         gap: 14px;
+        margin-top: 40px;
         padding: 20px;
     }
 
