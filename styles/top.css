@@ -557,22 +557,23 @@ body.page-top {
     margin-bottom: 40px;
 }
 
-/* サイボウズ パートナーロゴ
-   表示幅は現行サイトと同じ320px（狭い画面では100%）。
-   コーポレートロゴ使用マニュアル（2022.2.17）p.9 のWeb最小使用サイズ（縦組みロゴ幅70px）は、
-   バッジ内cybozuロゴが画像幅の約27.8%のため約89pxとなり満たす。縦横比は画像のまま。 */
+/* サイボウズ オフィシャルパートナーロゴ（ヨコ）
+   画像の実寸254pxで表示（引き伸ばすとぼやけるため。狭い画面では100%）。
+   Cybozu Partner Network ロゴ使用ガイドライン（2026.11）のWeb最小使用サイズ（ヨコ250px）を満たす。縦横比は画像のまま。 */
 .t-trust-badge img {
     width: 254px;
     max-width: 100%;
     flex-shrink: 0;
 }
 
-/* 説明文が見出しより長く伸びると右に重く見えるため、見出しの幅に合わせて折り返す */
+/* 見出しは1行で表示し、説明文は見出しの幅に合わせて折り返す
+   （説明文が見出しより長く伸びると右に重く見えるため） */
 .t-trust-badge-text {
-    max-width: 20em;
+    width: min-content;
 }
 
 .t-trust-badge-text h2 {
+    white-space: nowrap;
     font-size: 20px;
     font-weight: 700;
     line-height: 1.5;
@@ -676,7 +677,12 @@ body.page-top {
         text-align: center;
     }
 
+    .t-trust-badge-text {
+        width: auto;
+    }
+
     .t-trust-badge-text h2 {
+        white-space: normal;
         font-size: 16px;
     }
 
