@@ -1794,10 +1794,10 @@
     <section class="section download-section visible" id="download">
         <div class="container">
             <h2 class="section-title">資料ダウンロード</h2>
-            <p class="section-subtitle">サービス内容・料金・導入の流れがわかる資料を無料でお送りします</p>
+            <p class="section-subtitle">サービス内容・料金・導入の流れがわかる資料を無料でダウンロードいただけます</p>
             <div class="download-container">
                 <div class="download-icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></div>
-                <h3 style="font-size: 21px; margin-bottom: 10px; color: var(--white); text-align: center;">建設業向け Kintone 業務改善・伴走支援 ご提案資料</h3>
+                <h3 style="font-size: 21px; margin-bottom: 10px; color: var(--white); text-align: center;">建設業向け Kintone 業務改善・伴走支援 サービス紹介資料</h3>
                 <p style="font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 26px; text-align: center;">建設業の業務課題と解決の方向、営業・施工・収支・組織の4領域の活用イメージ、料金・導入の流れをまとめた資料です</p>
                 <form class="download-form" id="downloadForm" name="catalog-download" novalidate>
                     <div class="form-group">
@@ -1927,7 +1927,7 @@
                 e.preventDefault();
                 if (!f.checkValidity()) { f.reportValidity(); return; }
                 const data = Object.fromEntries(new FormData(f).entries());
-                data.catalog = '建設業界向け提案書 v1.1（建設業ページ）';
+                data.catalog = '建設業向けサービス紹介資料 v1.2（建設業ページ）';
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({ 'event': 'download_form_submit', 'catalog': data.catalog });
                 fetch('/.netlify/functions/download', {
@@ -1937,7 +1937,7 @@
                     keepalive: true
                 }).catch(function (err) { console.error('download log failed:', err); });
                 const link = document.createElement('a');
-                link.href = '../downloads/興栄コンサルタント_kintone建設業界向け提案書_v1.1.pdf';
+                link.href = '../downloads/興栄コンサルタント_建設業向けKintoneサービス紹介資料_v1.2.pdf';
                 link.download = '';
                 document.body.appendChild(link);
                 link.click();
