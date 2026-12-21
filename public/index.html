@@ -401,7 +401,7 @@
 
         .service-features {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
@@ -423,20 +423,6 @@
         .service-feature-card p {
             color: var(--text-gray);
             font-size: 0.95rem;
-        }
-
-        /* タイトルだけのカードは縦中央に、説明文付きのカードは横幅いっぱいに */
-        .service-feature-card:not(:has(p)) {
-            display: flex;
-            align-items: center;
-        }
-
-        .service-feature-card:not(:has(p)) h5 {
-            margin-bottom: 0;
-        }
-
-        .service-feature-card:has(p) {
-            grid-column: 1 / -1;
         }
 
         .service-price {
@@ -974,6 +960,7 @@
                     <div class="service-features">
                         <div class="service-feature-card">
                             <h5>Kintone初めて研修</h5>
+                            <p>Kintoneでできることを知り、自分の部署で取り組める業務改善を考えていただく研修です。考えた内容をKintoneに入力いただき、Kintoneで改善できるかを可能な限りその場で回答します。<br><small>※1回1.5〜2時間程度・参加者50名程度</small></p>
                         </div>
                         <div class="service-feature-card">
                             <h5>よろず相談会</h5>
