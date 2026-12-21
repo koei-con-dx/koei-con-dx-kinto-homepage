@@ -401,7 +401,7 @@
 
         .service-features {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
@@ -423,6 +423,20 @@
         .service-feature-card p {
             color: var(--text-gray);
             font-size: 0.95rem;
+        }
+
+        /* タイトルだけのカードは縦中央に、説明文付きのカードは横幅いっぱいに */
+        .service-feature-card:not(:has(p)) {
+            display: flex;
+            align-items: center;
+        }
+
+        .service-feature-card:not(:has(p)) h5 {
+            margin-bottom: 0;
+        }
+
+        .service-feature-card:has(p) {
+            grid-column: 1 / -1;
         }
 
         .service-price {
