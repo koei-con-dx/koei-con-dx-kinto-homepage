@@ -1,0 +1,507 @@
+<title>愛知・岐阜 DMリスト選定方法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F4F7F9; --surface:#FFFFFF; --surface-2:#EBF1F5;
+  --ink:#16232E; --ink-2:#4A5D6E; --ink-3:#7A8C9B;
+  --line:#D5E0E8; --line-2:#BECEDA;
+  --navy:#003366; --blue:#005A9C; --blue-soft:#E3EEF7;
+  --yellow:#FFCB05; --teal:#0F7A6C; --teal-soft:#E0F0ED;
+  --red:#A8342A;
+  --shadow:0 1px 2px rgba(0,42,80,.06), 0 8px 24px -12px rgba(0,42,80,.18);
+  --badge-bg:#003366; --badge-fg:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C141C; --surface:#141F29; --surface-2:#1C2A36;
+    --ink:#E7EFF5; --ink-2:#A6BAC9; --ink-3:#7A8C9B;
+    --line:#25353F; --line-2:#33474F;
+    --navy:#8FBEE4; --blue:#6FAEDC; --blue-soft:#17293A;
+    --yellow:#FFCB05; --teal:#5EC7B4; --teal-soft:#12302C;
+    --red:#E9938A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
+    --badge-bg:#8FBEE4; --badge-fg:#0C141C;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C141C; --surface:#141F29; --surface-2:#1C2A36;
+  --ink:#E7EFF5; --ink-2:#A6BAC9; --ink-3:#7A8C9B;
+  --line:#25353F; --line-2:#33474F;
+  --navy:#8FBEE4; --blue:#6FAEDC; --blue-soft:#17293A;
+  --yellow:#FFCB05; --teal:#5EC7B4; --teal-soft:#12302C;
+  --red:#E9938A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.6);
+  --badge-bg:#8FBEE4; --badge-fg:#0C141C;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  font-size:15.5px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:880px; margin:0 auto; padding:44px 24px 96px}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;
+  text-wrap:balance; margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-variant-numeric:tabular-nums}
+p{margin:0 0 14px; max-width:68ch}
+a{color:var(--blue)}
+.lead{font-weight:600; color:var(--ink); font-size:16px}
+
+header{border-bottom:2px solid var(--navy); padding-bottom:24px; margin-bottom:30px}
+.eyebrow{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; margin-bottom:10px}
+h1{font-size:clamp(27px,3.6vw,38px); font-weight:700; line-height:1.28; color:var(--navy)}
+.lede{margin:14px 0 0; color:var(--ink-2); font-size:16px}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:12px; margin-bottom:44px}
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  padding:14px 16px; box-shadow:var(--shadow)}
+.tile .k{font-size:11px; letter-spacing:.09em; color:var(--ink-3); font-weight:600}
+.tile .v{font-size:28px; font-weight:600; line-height:1.2; margin-top:3px}
+.tile .v small{font-size:13px; font-weight:500; color:var(--ink-3); margin-left:2px}
+.tile .sub{font-size:12px; color:var(--ink-2); line-height:1.6; margin-top:2px}
+
+section{margin-bottom:48px}
+h2{font-size:20px; font-weight:700; color:var(--navy); line-height:1.4; margin-bottom:4px}
+.h2sub{color:var(--ink-2); font-size:14px; margin:0 0 18px}
+.badge{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11.5px;
+  font-weight:500; color:var(--badge-fg); background:var(--badge-bg); border-radius:3px;
+  padding:2px 8px; letter-spacing:.07em; vertical-align:2px; margin-right:9px}
+.badge.start{background:var(--surface-2); color:var(--ink-2)}
+.flow{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+  font-size:13px; font-weight:500; color:var(--ink-3); margin-left:9px; white-space:nowrap}
+
+/* funnel = 全体像。下のSTEP見出しと同じバッジ・同じ文言で対応させる */
+.funnel{display:grid; gap:15px; margin:6px 0 4px}
+.frow{display:grid; grid-template-columns:1fr; gap:6px}
+.fbar{background:var(--surface); border:1px solid var(--line-2);
+  border-left:5px solid var(--blue); border-radius:3px; padding:10px 15px;
+  min-width:126px; box-shadow:var(--shadow)}
+.frow.start .fbar{border-left-color:var(--line-2); background:var(--surface-2)}
+.frow.goal .fbar{border-left-color:var(--yellow); background:var(--blue-soft)}
+.fbar .n{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+  font-size:21px; font-weight:600; color:var(--ink); line-height:1.2}
+.fbar .n small{font-size:12px; font-weight:500; color:var(--ink-3); margin-left:2px}
+.fmeta{font-size:13.5px; color:var(--ink-2); line-height:1.6}
+.fmeta b{color:var(--ink); font-weight:600}
+.fdrop{display:block; font-size:12.5px; color:var(--red); margin-top:1px}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:14px; margin:6px 0 4px;
+  background:var(--surface); box-shadow:var(--shadow)}
+th,td{text-align:left; padding:9px 13px; border-bottom:1px solid var(--line);
+  vertical-align:top}
+thead th{background:var(--surface-2); color:var(--ink-2); font-size:11.5px;
+  letter-spacing:.05em; font-weight:600; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.n{text-align:right; white-space:nowrap;
+  font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+td.verd{font-weight:600; white-space:nowrap}
+td.verd.in{color:var(--navy)}
+td.verd.out{color:var(--red)}
+tfoot td{background:var(--surface-2); font-weight:600; border-top:1px solid var(--line-2)}
+caption{caption-side:bottom; text-align:left; font-size:12.5px; color:var(--ink-3);
+  padding-top:7px; line-height:1.7}
+
+.two{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:6px 0 16px}
+@media (max-width:640px){ .two{grid-template-columns:1fr} }
+.box{border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:4px;
+  padding:15px 18px; background:var(--surface); box-shadow:var(--shadow)}
+.box h3{font-size:14.5px; font-weight:700; color:var(--teal); margin-bottom:4px}
+.box .q{font-size:12.5px; color:var(--ink-3); margin-bottom:10px}
+.box ul{margin:0; padding-left:1.15em; font-size:13.5px; color:var(--ink-2); line-height:1.8}
+.box ul b{color:var(--ink)}
+
+.callout{background:var(--surface); border:1px solid var(--line);
+  border-left:5px solid var(--yellow); border-radius:3px; padding:14px 18px;
+  margin:18px 0; box-shadow:var(--shadow)}
+.callout b{color:var(--ink)}
+.callout p{margin-bottom:10px}
+.callout p:last-child{margin-bottom:0}
+
+h3.sub{font-size:15px; font-weight:700; color:var(--ink); margin:26px 0 6px}
+h3.sub em{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12px;
+  color:var(--ink-3); margin-right:8px; font-weight:500}
+h4{font-family:"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;
+  font-size:13px; font-weight:700; color:var(--ink-3); letter-spacing:.08em;
+  margin:24px 0 9px}
+
+.rules{display:grid; gap:9px; margin-bottom:6px}
+.rule{display:grid; grid-template-columns:78px 1fr auto; gap:14px; align-items:start;
+  background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  border-left:5px solid var(--line-2); padding:13px 16px; box-shadow:var(--shadow)}
+.rule.a{border-left-color:var(--yellow)}
+.rule.b{border-left-color:var(--blue)}
+.rule.x{border-left-color:var(--red)}
+.verdict{font-family:"Zen Kaku Gothic New",sans-serif; font-weight:700; line-height:1.25}
+.verdict .g{font-size:19px; display:block}
+.verdict .t{font-size:11.5px; font-weight:600; letter-spacing:.05em; display:block;
+  margin-top:1px}
+.rule.a .verdict{color:var(--navy)}
+.rule.b .verdict{color:var(--blue)}
+.rule.x .verdict{color:var(--red)}
+.rbody .why{font-size:12.5px; color:var(--ink-2); margin:5px 0 0; line-height:1.65;
+  max-width:none}
+.rn{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+  font-size:17px; font-weight:600; color:var(--ink); white-space:nowrap; text-align:right}
+.rn small{font-size:11px; font-weight:500; color:var(--ink-3); margin-left:1px}
+.rn .neg{color:var(--red)}
+.scope{font-size:12.5px; color:var(--ink-3); margin:9px 0 0; line-height:1.7}
+@media (max-width:620px){
+  .rule{grid-template-columns:1fr auto}
+  .verdict{grid-column:1/-1; display:flex; align-items:baseline; gap:8px}
+  .verdict .g,.verdict .t{display:inline}
+  .rbody{grid-column:1/-1}
+}
+
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 12px}
+.chips.tight{margin:0}
+.chips i{font-style:normal; font-size:12.5px; padding:3px 10px; border-radius:3px;
+  background:var(--blue-soft); color:var(--blue); font-weight:600}
+.chips i.sub{background:var(--surface-2); color:var(--ink-2); font-weight:500}
+.chips i.out{background:var(--surface-2); color:var(--ink-3); font-weight:400}
+
+.fields{display:grid; gap:7px; margin-top:8px}
+.f{display:grid; grid-template-columns:22px 1fr; gap:9px; font-size:14px; align-items:start}
+.f p{margin:0; color:var(--ink-2); max-width:none}
+.f p b{color:var(--ink); font-weight:600}
+.f .m{font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:center}
+.f.y .m{color:var(--teal)} .f.n .m{color:var(--red)}
+
+footer{margin-top:12px; padding-top:20px; border-top:1px solid var(--line);
+  font-size:13px; color:var(--ink-3); line-height:1.9}
+footer code{font-family:"IBM Plex Mono",monospace; font-size:12px;
+  background:var(--surface-2); color:var(--ink-2); padding:2px 5px; border-radius:2px;
+  word-break:break-all}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">建設業向け kintone 導入支援 ／ 郵送DM</div>
+  <h1>DM候補1,747社は<br>どう選んだか</h1>
+  <p class="lede">愛知県・岐阜県が公表している会社名簿を丸ごと取り込み、
+  <b>3つのステップで6,710社から1,747社に絞りました</b>。
+  1社ずつ検索したのではなく、公的名簿そのもので判定しています。</p>
+</header>
+
+<div class="stats">
+  <div class="tile"><div class="k">送付リスト</div>
+    <div class="v mono">1,747<small>社</small></div>
+    <div class="sub">愛知1,319／岐阜428</div></div>
+  <div class="tile"><div class="k">公共工事の裏付け</div>
+    <div class="v mono">100<small>%</small></div>
+    <div class="sub">全社が県の入札参加資格者</div></div>
+  <div class="tile"><div class="k">宛先情報の欠損</div>
+    <div class="v mono">0<small>件</small></div>
+    <div class="sub">郵便番号・住所・代表者名</div></div>
+  <div class="tile"><div class="k">カバー地域</div>
+    <div class="v mono">110<small>市区町村</small></div>
+    <div class="sub">愛知69／岐阜41</div></div>
+</div>
+
+<section>
+  <h2>絞り込みの全体像</h2>
+  <p class="h2sub">落とした基準は3つだけです。以降の章はこの3ステップをそのまま順に説明します。</p>
+  <div class="funnel">
+
+    <div class="frow start">
+      <div class="fbar" style="width:100%"><span class="n">6,710<small>社</small></span></div>
+      <div class="fmeta"><span class="badge start">出発点</span>
+        <b>県の入札参加資格者名簿</b>（愛知4,028＋岐阜2,682）</div>
+    </div>
+
+    <div class="frow">
+      <div class="fbar" style="width:73.1%"><span class="n">4,908<small>社</small></span></div>
+      <div class="fmeta"><span class="badge">STEP 1</span>
+        <b>本社が愛知・岐阜の会社だけにする</b>
+        <span class="fdrop">− 1,802社　県外に本社があり、県内は支店だけの会社</span></div>
+    </div>
+
+    <div class="frow">
+      <div class="fbar" style="width:61.9%"><span class="n">4,152<small>社</small></span></div>
+      <div class="fmeta"><span class="badge">STEP 2</span>
+        <b>建設会社として対象外のものを外す</b>
+        <span class="fdrop">− 756社　専門工事のみ・大手・支店登録・建設会社でない法人</span></div>
+    </div>
+
+    <div class="frow goal">
+      <div class="fbar" style="width:26.0%"><span class="n">1,747<small>社</small></span></div>
+      <div class="fmeta"><span class="badge">STEP 3</span>
+        <b>規模で絞る</b>
+        <span class="fdrop">− 2,405社　小規模すぎる／大きすぎる会社</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>出発点｜県の名簿を使えば、実績確認が要らない</h2>
+  <p class="h2sub">「公共工事を受注している建設会社」という条件が、名簿の時点で確定します。</p>
+  <p class="lead">入札参加資格者名簿とは、県の工事を受注するための審査を通った会社の一覧です。</p>
+  <p>ここに載るには、経営事項審査（会社の経営規模や工事実績を県が採点する制度。以下「経審」）を
+  受けている必要があります。つまり <b>名簿に載っている＝建設会社であり、公共工事に関わっている</b>。
+  この2点が最初から確定します。</p>
+  <p>結果として、会社ごとに落札実績を検索する作業がゼロになりました。
+  そのぶんの時間を件数の確保に回せた、というのが今回のやり方です。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>使った公的データ</th><th>時点</th><th class="n">件数</th><th>取れた情報</th></tr></thead>
+    <tbody>
+      <tr><td>愛知県 入札参加資格者名簿（建設工事）</td><td class="mono">R8.9.1</td><td class="n">4,028</td>
+          <td>会社名・本店所在地・代表者名・住所・電話・資本金・<b>従業員数</b>・工種別の経審点数と等級</td></tr>
+      <tr><td>岐阜県 建設工事等入札参加資格者名簿</td><td class="mono">R8.7.13</td><td class="n">2,682</td>
+          <td>会社名・代表者名・住所・建設業許可番号・工種別の経審点数と等級（<b>従業員数の項目はなし</b>）</td></tr>
+      <tr><td>日本郵便 郵便番号データ</td><td class="mono">2026.8.31</td><td class="n">11,115</td>
+          <td>住所から郵便番号を逆引きして付与</td></tr>
+    </tbody>
+    <caption>名簿は工種別（土木・建築・ほ装・管・水道施設ほか）に分かれているため、建設業許可番号で突合して1社1行にまとめています。</caption>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="badge">STEP 1</span>本社が愛知・岐阜の会社だけにする
+    <span class="flow">6,710 → 4,908社</span></h2>
+  <p class="h2sub">ここを外すと、大手ゼネコンの支店が大量に混ざります。</p>
+  <p class="lead">名簿の住所欄は、本社の住所ではなく「入札登録した営業所」の住所です。</p>
+  <p>住所をそのまま見て県で絞ると、鹿島建設・大林組・清水建設の<b>岐阜営業所や名古屋支店</b>が候補に入ります。
+  本社は東京で、県内にあるのは営業所だけ。DMを送っても意味がありません。
+  そこで県ごとに、本社の場所を別の方法で確かめました。</p>
+  <div class="two">
+    <div class="box">
+      <h3>愛知県 → 3,165社</h3>
+      <div class="q">名簿に「本店所在地」の欄がある</div>
+      <ul>
+        <li>本店所在地が<b>愛知県</b>の会社だけを採用</li>
+        <li>本社が愛知なら、全国に営業所を持つ会社も残す（地場の中堅が含まれるため）</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>岐阜県 → 1,743社</h3>
+      <div class="q">本店所在地の欄がないので許可番号で判定</div>
+      <ul>
+        <li>建設業許可番号の頭2桁が<b>「21」＝岐阜県知事許可</b>の会社だけを採用</li>
+        <li>知事許可は「本社が県内にある」証明になる</li>
+        <li>頭2桁「00」＝国の許可229社は除外。県外大手の岐阜営業所が大半</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="badge">STEP 2</span>建設会社として対象外のものを外す
+    <span class="flow">4,908 → 4,152社</span></h2>
+  <p class="h2sub">工種・規模上限・法人格で、明らかに違うものだけを落としました。</p>
+
+  <h4>工種で分ける</h4>
+  <p>持っている工種によって、残す・後回し・外すの3つに分けました。
+  残した2つの区分が、そのまま最終リストの<b>優先度A・B</b>になります。</p>
+  <div class="rules">
+    <div class="rule a">
+      <div class="verdict"><span class="g">残す</span><span class="t">→ 優先度A</span></div>
+      <div class="rbody">
+        <div class="chips tight"><i>土木</i><i>建築</i><i>ほ装</i><i>管</i><i>水道施設</i></div>
+        <p class="why">公共工事の主軸となる5工種。現場数が多く、工事ごとの原価・日報・写真の管理量がそのまま増えるため、kintoneの効果が出やすい。</p>
+      </div>
+      <div class="rn">3,810<small>社</small></div>
+    </div>
+    <div class="rule b">
+      <div class="verdict"><span class="g">残す</span><span class="t">→ 優先度B</span></div>
+      <div class="rbody">
+        <div class="chips tight"><i class="sub">とび土工</i><i class="sub">鋼構造物</i><i class="sub">しゅんせつ</i><i class="sub">造園</i><i class="sub">解体</i><i class="sub">ＰＣ</i><i class="sub">石</i></div>
+        <p class="why">土木系ではあるが主軸ではない工種。上の5工種を1つも持たない場合はBとし、リストには載せるがアプローチは後回しにする。</p>
+      </div>
+      <div class="rn">342<small>社</small></div>
+    </div>
+    <div class="rule x">
+      <div class="verdict"><span class="g">外す</span><span class="t">対象外</span></div>
+      <div class="rbody">
+        <div class="chips tight"><i class="out">電気</i><i class="out">電気通信</i><i class="out">内装</i><i class="out">塗装</i><i class="out">防水</i><i class="out">消防施設</i><i class="out">機械器具</i><i class="out">建具</i><i class="out">さく井</i><i class="out">板金・ガラス・熱絶縁ほか</i></div>
+        <p class="why">これらの専門工事だけの会社。公共工事との関わりが薄く、工事原価管理の課題も出にくい。</p>
+      </div>
+      <div class="rn"><span class="neg">−702</span><small>社</small></div>
+    </div>
+  </div>
+  <p class="scope">上2段の 3,810 ＋ 342 ＝ STEP 2 通過の4,152社。</p>
+
+  <h4>そのほかに外したもの</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>外した理由</th><th class="n">社数</th><th>中身</th></tr></thead>
+    <tbody>
+      <tr><td>上場大手・大手グループ子会社</td><td class="n">23</td>
+          <td>矢作建設工業、トーエネック、大日本土木、岐建、イビデン系など</td></tr>
+      <tr><td>支店・営業所としての登録</td><td class="n">20</td>
+          <td>会社名に「○○支店」「○○営業所」が入っているもの</td></tr>
+      <tr><td>資本金10億円超</td><td class="n">10</td>
+          <td>地場の中小という前提から外れる規模</td></tr>
+      <tr><td>建設会社ではない法人</td><td class="n">1</td>
+          <td>一般社団法人・事業団・シルバー人材センターなど</td></tr>
+    </tbody>
+    <tfoot><tr><td>専門工事のみ 702社と合わせて</td><td class="n">756</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><b>あえて外さなかったもの。</b>
+    売上が不明、ホームページがない・古い、DXの取り組みが不明、
+    落札実績が1件しか確認できない、小さな町村の案件しかない ——
+    これらは<b>すべて除外理由にしていません</b>。</p>
+    <p>狙いは地域密着の中小建設会社です。判断に迷ったものは残しました。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="badge">STEP 3</span>規模で絞る
+    <span class="flow">4,152 → 1,747社</span></h2>
+  <p class="h2sub">小規模すぎる会社と大きすぎる会社を落とす、最後の関門です。</p>
+  <p class="lead">狙いは従業員11〜199名。ただし判定の方法は県によって違います。</p>
+  <p>愛知県の名簿には従業員数の欄がありますが、<b>岐阜県の名簿には従業員数の項目自体がありません</b>。
+  そのため岐阜は、経審の等級格付を規模の代わりに使いました。</p>
+
+  <div class="two">
+    <div class="box">
+      <h3>愛知県 → 1,319社</h3>
+      <div class="q">名簿の従業員数をそのまま使う</div>
+      <ul>
+        <li>採用は<b>従業員11〜199名</b></li>
+        <li>10名以下 <b>1,275社</b> を除外</li>
+        <li>200名以上 <b>57社</b> を除外</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>岐阜県 → 428社</h3>
+      <div class="q">従業員数の項目がないので経審等級で判定</div>
+      <ul>
+        <li>採用は<b>土木または建築の等級がA級</b></li>
+        <li>A級でない <b>1,073社</b> を除外</li>
+        <li>A級は完成工事高・技術者数が県内で上位の層。従業員11名以上に相当すると判断</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>愛知県：従業員数で分ける</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>従業員数</th><th>判定</th><th class="n">STEP 2 通過</th><th class="n">採用</th><th>考え方</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">200名以上</td><td class="verd out">外す</td><td class="n">57</td><td class="n">0</td>
+          <td>規模が大きく、すでに基幹システムを導入している可能性がある</td></tr>
+      <tr><td class="mono">100〜199名</td><td class="verd in">採用</td><td class="n">55</td><td class="n">55</td>
+          <td>中堅上位</td></tr>
+      <tr><td class="mono">50〜99名</td><td class="verd in">採用</td><td class="n">137</td><td class="n">137</td>
+          <td>中堅</td></tr>
+      <tr><td class="mono">20〜49名</td><td class="verd in">採用</td><td class="n">460</td><td class="n">460</td>
+          <td>中心層</td></tr>
+      <tr><td class="mono">11〜19名</td><td class="verd in">採用</td><td class="n">667</td><td class="n">667</td>
+          <td>中心層</td></tr>
+      <tr><td class="mono">10名以下</td><td class="verd out">外す</td><td class="n">1,275</td><td class="n">0</td>
+          <td>現場数が少なく、複数現場の管理という課題が生じにくい</td></tr>
+    </tbody>
+    <tfoot><tr><td>計</td><td></td><td class="n">2,651</td><td class="n">1,319</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+  <h4>岐阜県：経審の等級で分ける</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>土木または建築の等級</th><th>判定</th><th class="n">STEP 2 通過</th><th class="n">採用</th><th>考え方</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">A級</td><td class="verd in">採用</td><td class="n">428</td><td class="n">428</td>
+          <td>県内で最上位の等級。愛知の従業員11名以上に相当する層</td></tr>
+      <tr><td class="mono">B級</td><td class="verd out">外す</td><td class="n">315</td><td class="n">0</td>
+          <td>小規模寄りが混じるため今回は見送り</td></tr>
+      <tr><td class="mono">C級</td><td class="verd out">外す</td><td class="n">479</td><td class="n">0</td>
+          <td>小規模</td></tr>
+      <tr><td class="mono">等級なし</td><td class="verd out">外す</td><td class="n">279</td><td class="n">0</td>
+          <td>土木・建築の格付を受けていない</td></tr>
+    </tbody>
+    <tfoot><tr><td>計</td><td></td><td class="n">1,501</td><td class="n">428</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><b>岐阜だけ判定方法が違う理由。</b>
+    岐阜県の名簿に従業員数がないため、そのまま「従業員10名以下と不明を除外」を適用すると
+    <b>岐阜県が全社落ちて0社</b>になります。等級を代わりに使うことで、
+    公的データの裏付けを保ったまま岐阜428社を確保しました。</p>
+    <p><b>件数を増やしたい場合。</b>岐阜の条件をB級まで広げると
+    <b>＋315社</b>（合計2,062社）まで伸ばせます。</p>
+  </div>
+</section>
+
+<section>
+  <h2>最終リストの内訳</h2>
+  <p class="h2sub">適格と判定した会社を全数採用したので、地域の按分はしていません。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th></th><th class="n">合計</th><th class="n">優先度A</th><th class="n">優先度B</th>
+      <th class="n">市区町村</th><th>規模の判定</th></tr></thead>
+    <tbody>
+      <tr><td><b>愛知県</b></td><td class="n">1,319</td><td class="n">1,239</td><td class="n">80</td>
+          <td class="n">69</td><td>従業員11〜199名</td></tr>
+      <tr><td><b>岐阜県</b></td><td class="n">428</td><td class="n">428</td><td class="n">0</td>
+          <td class="n">41</td><td>土木・建築の経審A級</td></tr>
+    </tbody>
+    <tfoot><tr><td>計</td><td class="n">1,747</td><td class="n">1,667</td><td class="n">80</td>
+      <td class="n">110</td><td></td></tr></tfoot>
+    <caption>名古屋市16区に加え、豊田・豊橋・一宮・岡崎、高山・郡上・下呂・飛騨まで110市区町村に分散しています。企業が1社しかない町村もそのまま採用。</caption>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>リストに入っている情報</h2>
+  <p class="h2sub">宛名印刷にそのまま使える状態です。</p>
+  <div class="fields">
+    <div class="f y"><span class="m">✓</span><p><b>会社名</b>　「（株）」を「株式会社」に展開済み</p></div>
+    <div class="f y"><span class="m">✓</span><p><b>郵便番号・本社住所</b>　全1,747社</p></div>
+    <div class="f y"><span class="m">✓</span><p><b>代表者名</b>　全1,747社。名簿の公式表記</p></div>
+    <div class="f y"><span class="m">✓</span><p><b>主な工種と経審等級</b>　土木A級なら大型工事の受注実績あり、という目安になります</p></div>
+    <div class="f y"><span class="m">✓</span><p><b>従業員数・資本金・電話番号</b>　愛知分は全社。岐阜分は名簿に項目がないため「不明（経審A級）」と表記</p></div>
+    <div class="f y"><span class="m">✓</span><p><b>建設業許可番号</b>　名寄せ・重複チェック用</p></div>
+    <div class="f n"><span class="m">−</span><p><b>会社URL は全社「不明」</b>　名簿に載っておらず、1,747社分の個別検索は現実的でないため未取得です</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>読み取り精度の確認</h2>
+  <p class="h2sub">名簿の機械読み取りが正しいか、公開情報と突き合わせました。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>抜き取り確認した会社</th><th>照合結果</th></tr></thead>
+    <tbody>
+      <tr><td>株式会社宮本建設（名古屋市中村区）</td>
+          <td>代表者名・従業員44名・郵便番号453-0835・上下水道／土木／舗装 —— <b>すべて一致</b></td></tr>
+      <tr><td>株式会社鷲見建設（郡上市白鳥町中津屋192）</td>
+          <td>住所・代表者名 —— <b>一致</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>発送前に押さえておくこと</h2>
+  <div class="callout">
+    <p><b>情報の時点。</b>愛知は令和8年9月1日、岐阜は令和8年7月13日の名簿です。
+    それ以降の廃業・移転・代表者交代は反映されていません。宛先不明の返送で拾う運用にしてください。</p>
+    <p><b>さらに増やすなら。</b>岐阜をB級まで広げる（＋315社）ほか、
+    名古屋市・豊田市・岐阜市などが独自に持つ入札参加資格者名簿を使うと、
+    県の名簿に載らない会社を拾えます。</p>
+  </div>
+</section>
+
+<footer>
+  出典：<a href="https://www.pref.aichi.jp/soshiki/kensetsu-somu/meibo89.html">愛知県 令和8・9年度 入札参加資格者名簿（建設工事）</a>
+  ／<a href="https://www.pref.gifu.lg.jp/page/460.html">岐阜県 建設工事等入札参加資格者名簿</a>
+  ／<a href="https://www.post.japanpost.jp/zipcode/download.html">日本郵便 郵便番号データ</a><br>
+  リスト本体：<code>C:\Users\ontks\work\_dm_list\DM候補リスト_愛知岐阜.xlsx</code>
+</footer>
+
+</div>

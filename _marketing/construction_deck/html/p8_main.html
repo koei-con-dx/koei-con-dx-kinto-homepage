@@ -1,0 +1,186 @@
+<!doctype html><html lang='ja'><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Noto Sans JP',sans-serif;color:#26313d;background:#fff;-webkit-font-smoothing:antialiased;font-size:13px}
+.win{position:relative;width:100%;height:100%;border:1px solid #c5ced8;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.chrome{height:24px;background:#e7ebf0;display:flex;align-items:center;padding:0 12px;gap:7px;flex:none}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#c3cbd4;display:block}
+.chrome b{margin-left:14px;height:14px;width:300px;border-radius:7px;background:#f6f8fa}
+.gh{height:38px;border-bottom:1px solid #e3e8ee;display:flex;align-items:center;padding:0 16px;gap:12px;flex:none;font-size:12px;color:#6b7785}
+.gh .sp{flex:1}.gh .srch{width:200px;height:24px;border:1px solid #d6dde5;border-radius:12px;display:flex;align-items:center;padding-left:8px}
+.gh .av{width:24px;height:24px;border-radius:50%;background:#a9bacb}
+.ah{padding:12px 20px 8px;display:flex;align-items:center;gap:12px;flex:none}
+.ai{width:38px;height:38px;border-radius:9px;background:#005a9c;display:flex;align-items:center;justify-content:center;flex:none}
+.bc{font-size:11px;color:#7b8794;line-height:1.3}.an{font-size:19px;font-weight:700;color:#1d2833;line-height:1.35}
+.tb{display:flex;align-items:center;gap:10px;padding:0 20px 10px;flex:none}
+.sel{height:30px;border:1px solid #cfd7e0;border-radius:4px;padding:0 10px;display:flex;align-items:center;font-size:13px;gap:18px;background:#fff}
+.ib{width:30px;height:30px;border:1px solid #cfd7e0;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.plus{width:32px;height:32px;border-radius:50%;background:#003366;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.sp{flex:1}.muted{color:#7b8794}
+table{border-collapse:collapse;width:100%}
+th{background:#f2f5f8;color:#56626e;font-weight:500;font-size:12px;text-align:left;padding:7px 10px;border-bottom:1px solid #dce3ea;border-right:1px solid #e8edf2;white-space:nowrap}
+td{font-size:13px;padding:7px 10px;border-bottom:1px solid #e8edf2;border-right:1px solid #f1f4f7;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 9px;border-radius:10px;font-size:11.5px;font-weight:500;line-height:18px}
+.p-gray{background:#eceff3;color:#56626e}.p-sky{background:#e0eefa;color:#1f5f99}.p-blue{background:#005a9c;color:#fff}
+.p-navy{background:#003366;color:#fff}.p-green{background:#e3f4ea;color:#1e7a46}.p-amber{background:#fff1d6;color:#9a6300}.p-red{background:#fde4e4;color:#b42318}
+.neg{color:#c62828;font-weight:700}.pos{color:#1e7a46}
+.tag{position:absolute;right:8px;bottom:7px;background:rgba(0,51,102,.86);color:#fff;font-size:11px;padding:2px 9px;border-radius:9px;z-index:9;letter-spacing:.02em}
+.card{border:1px solid #dfe5ec;border-radius:6px;background:#fff}
+.lbl{font-size:11px;color:#6b7785;margin-bottom:2px}.val{font-size:14px;font-weight:500}
+td{font-size:14px;padding:9px 10px}th{font-size:12.5px;padding:8px 10px}.tag{top:33px;bottom:auto;right:296px}</style></head><body><div class="win"><div class="chrome"><i></i><i></i><i></i><b></b></div>
+<div class="gh"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#7b8794"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+</svg><span>ポータル</span><span class="sp"></span>
+<div class="srch"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9aa5b1"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></div><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#7b8794"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+</svg><div class="av"></div></div>
+<div class="ah"><div class="ai" style="background:#005a9c"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</svg></div>
+<div><div class="bc">スペース：営業部</div><div class="an">案件管理</div></div></div>
+<div class="tb"><div class="sel">進行中の案件（全担当）<span class="muted">▾</span></div><div class="ib"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#56626e"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" />
+</svg></div>
+<div class="ib"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#56626e"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></div><span class="sp"></span><span class="muted">1–10 / 26件</span><div class="plus">+</div></div><div style="display:flex;gap:6px;padding:2px 20px 12px;flex:none"><div class="card" style="flex:1;padding:10px 14px"><span class="pill p-gray">引合</span>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:24px;font-weight:700">9</span><span class="muted">件</span>
+<span class="sp"></span><span class="muted" style="font-size:12px">見込</span><span style="font-size:15px;font-weight:500">128,400</span></div></div><div style="width:22px;display:flex;align-items:center;justify-content:center"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9aa5b1"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></div><div class="card" style="flex:1;padding:10px 14px"><span class="pill p-sky">現地調査</span>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:24px;font-weight:700">6</span><span class="muted">件</span>
+<span class="sp"></span><span class="muted" style="font-size:12px">見込</span><span style="font-size:15px;font-weight:500">84,200</span></div></div><div style="width:22px;display:flex;align-items:center;justify-content:center"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9aa5b1"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></div><div class="card" style="flex:1;padding:10px 14px"><span class="pill p-blue">見積提出</span>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:24px;font-weight:700">7</span><span class="muted">件</span>
+<span class="sp"></span><span class="muted" style="font-size:12px">見込</span><span style="font-size:15px;font-weight:500">96,500</span></div></div><div style="width:22px;display:flex;align-items:center;justify-content:center"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9aa5b1"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></div><div class="card" style="flex:1;padding:10px 14px"><span class="pill p-navy">受注</span>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font-size:24px;font-weight:700">4</span><span class="muted">件</span>
+<span class="sp"></span><span class="muted" style="font-size:12px">見込</span><span style="font-size:15px;font-weight:500">52,300</span></div></div><div style="width:18px"></div><div class="card" style="width:230px;padding:10px 14px;background:#003366;border-color:#003366;color:#fff">
+<div style="font-size:12px;opacity:.85">受注見込（確度A＋B）</div><div style="font-size:26px;font-weight:700;margin-top:4px;color:#ffcb05">118,600<span style="font-size:13px;color:#fff;font-weight:400"> 千円</span></div></div></div>
+<div style="padding:0 20px"><table><tr><th>案件名</th><th>顧客</th><th>工事種別</th><th>フェーズ</th><th>確度</th><th class="num">見込金額（千円）</th><th>次回アクション</th><th>担当</th></tr><tr><td style="color:#005a9c;font-weight:500">◯◯線 道路改良工事</td><td>◯◯市 建設部</td><td>土木</td><td><span class="pill p-blue">見積提出</span></td>
+<td style="text-align:center;font-weight:700;color:#003366">A</td><td class="num">48,600</td><td>11/14 見積説明</td><td>山本</td></tr><tr><td style="color:#005a9c;font-weight:500">△△工場 外構整備</td><td>△△製作所㈱</td><td>外構</td><td><span class="pill p-sky">現地調査</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">B</td><td class="num">12,300</td><td>11/12 現地調査</td><td>佐藤</td></tr><tr><td style="color:#005a9c;font-weight:500">□□ビル 改修工事</td><td>□□不動産㈱</td><td>建築</td><td><span class="pill p-blue">見積提出</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">B</td><td class="num">26,800</td><td>11/18 再見積</td><td>鈴木</td></tr><tr><td style="color:#005a9c;font-weight:500">◇◇川 護岸補修工事</td><td>◇◇県 土木事務所</td><td>土木</td><td><span class="pill p-gray">引合</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">C</td><td class="num">18,500</td><td>11/20 仕様確認</td><td>山本</td></tr><tr><td style="color:#005a9c;font-weight:500">◯◯邸 新築工事</td><td>◯◯ 様</td><td>住宅</td><td><span class="pill p-navy">受注</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">−</td><td class="num">32,400</td><td>11/25 着工準備</td><td>高橋</td></tr><tr><td style="color:#005a9c;font-weight:500">△△団地 給排水更新</td><td>△△管理組合</td><td>設備</td><td><span class="pill p-blue">見積提出</span></td>
+<td style="text-align:center;font-weight:700;color:#003366">A</td><td class="num">9,800</td><td>11/13 回答確認</td><td>佐藤</td></tr><tr><td style="color:#005a9c;font-weight:500">□□倉庫 床改修工事</td><td>□□物流㈱</td><td>建築</td><td><span class="pill p-gray">引合</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">C</td><td class="num">6,200</td><td>11/19 ヒアリング</td><td>鈴木</td></tr><tr><td style="color:#005a9c;font-weight:500">◇◇保育園 外壁塗装</td><td>◇◇福祉会</td><td>建築</td><td><span class="pill p-sky">現地調査</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">B</td><td class="num">7,400</td><td>11/15 現地調査</td><td>高橋</td></tr><tr><td style="color:#005a9c;font-weight:500">△△駅前 歩道整備</td><td>△△市 都市整備課</td><td>土木</td><td><span class="pill p-blue">見積提出</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">B</td><td class="num">14,200</td><td>11/17 見積説明</td><td>山本</td></tr><tr><td style="color:#005a9c;font-weight:500">◯◯町 集会所改修</td><td>◯◯町 自治会</td><td>建築</td><td><span class="pill p-gray">引合</span></td>
+<td style="text-align:center;font-weight:700;color:#56626e">C</td><td class="num">5,600</td><td>11/21 現地確認</td><td>高橋</td></tr></table></div><div class="tag">画面イメージ（架空データ）</div></div></body></html>

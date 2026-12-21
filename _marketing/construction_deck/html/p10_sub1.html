@@ -1,0 +1,65 @@
+<!doctype html><html lang='ja'><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Noto Sans JP',sans-serif;color:#26313d;background:#fff;-webkit-font-smoothing:antialiased;font-size:13px}
+.win{position:relative;width:100%;height:100%;border:1px solid #c5ced8;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.chrome{height:24px;background:#e7ebf0;display:flex;align-items:center;padding:0 12px;gap:7px;flex:none}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#c3cbd4;display:block}
+.chrome b{margin-left:14px;height:14px;width:300px;border-radius:7px;background:#f6f8fa}
+.gh{height:38px;border-bottom:1px solid #e3e8ee;display:flex;align-items:center;padding:0 16px;gap:12px;flex:none;font-size:12px;color:#6b7785}
+.gh .sp{flex:1}.gh .srch{width:200px;height:24px;border:1px solid #d6dde5;border-radius:12px;display:flex;align-items:center;padding-left:8px}
+.gh .av{width:24px;height:24px;border-radius:50%;background:#a9bacb}
+.ah{padding:12px 20px 8px;display:flex;align-items:center;gap:12px;flex:none}
+.ai{width:38px;height:38px;border-radius:9px;background:#005a9c;display:flex;align-items:center;justify-content:center;flex:none}
+.bc{font-size:11px;color:#7b8794;line-height:1.3}.an{font-size:19px;font-weight:700;color:#1d2833;line-height:1.35}
+.tb{display:flex;align-items:center;gap:10px;padding:0 20px 10px;flex:none}
+.sel{height:30px;border:1px solid #cfd7e0;border-radius:4px;padding:0 10px;display:flex;align-items:center;font-size:13px;gap:18px;background:#fff}
+.ib{width:30px;height:30px;border:1px solid #cfd7e0;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.plus{width:32px;height:32px;border-radius:50%;background:#003366;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.sp{flex:1}.muted{color:#7b8794}
+table{border-collapse:collapse;width:100%}
+th{background:#f2f5f8;color:#56626e;font-weight:500;font-size:12px;text-align:left;padding:7px 10px;border-bottom:1px solid #dce3ea;border-right:1px solid #e8edf2;white-space:nowrap}
+td{font-size:13px;padding:7px 10px;border-bottom:1px solid #e8edf2;border-right:1px solid #f1f4f7;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 9px;border-radius:10px;font-size:11.5px;font-weight:500;line-height:18px}
+.p-gray{background:#eceff3;color:#56626e}.p-sky{background:#e0eefa;color:#1f5f99}.p-blue{background:#005a9c;color:#fff}
+.p-navy{background:#003366;color:#fff}.p-green{background:#e3f4ea;color:#1e7a46}.p-amber{background:#fff1d6;color:#9a6300}.p-red{background:#fde4e4;color:#b42318}
+.neg{color:#c62828;font-weight:700}.pos{color:#1e7a46}
+.tag{position:absolute;right:8px;bottom:7px;background:rgba(0,51,102,.86);color:#fff;font-size:11px;padding:2px 9px;border-radius:9px;z-index:9;letter-spacing:.02em}
+.card{border:1px solid #dfe5ec;border-radius:6px;background:#fff}
+.lbl{font-size:11px;color:#6b7785;margin-bottom:2px}.val{font-size:14px;font-weight:500}
+</style></head><body><div class="win"><div style="padding:11px 16px 6px;display:flex;align-items:center;gap:8px"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#003366"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+<b style="font-size:14.5px">施工中の工事　予測粗利率</b><span class="sp"></span><span style="font-size:11px;display:flex;gap:10px" class="muted">
+<span><i style="display:inline-block;width:10px;height:6px;background:#c9d6e3"></i> 予算</span><span><i style="display:inline-block;width:10px;height:6px;background:#005a9c"></i> 予測</span></span></div>
+<div style="padding:0 16px"><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5"><div style="width:122px;font-size:12.5px;font-weight:500">◯◯線 道路改良</div>
+<div style="flex:1;position:relative;height:22px"><div style="position:absolute;top:2px;height:7px;width:73%;background:#c9d6e3;border-radius:3px"></div>
+<div style="position:absolute;top:12px;height:9px;width:68%;background:#d08a00;border-radius:3px"></div></div>
+<div style="width:96px;text-align:right;font-size:12.5px"><b style="color:#d08a00">14.9%</b> <span class="muted">(-1.1)</span></div><div style="width:52px"></div></div><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5"><div style="width:122px;font-size:12.5px;font-weight:500">◇◇川 護岸補修</div>
+<div style="flex:1;position:relative;height:22px"><div style="position:absolute;top:2px;height:7px;width:83%;background:#c9d6e3;border-radius:3px"></div>
+<div style="position:absolute;top:12px;height:9px;width:85%;background:#005a9c;border-radius:3px"></div></div>
+<div style="width:96px;text-align:right;font-size:12.5px"><b style="color:#005a9c">18.6%</b> <span class="muted">(+0.4)</span></div><div style="width:52px"></div></div><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5"><div style="width:122px;font-size:12.5px;font-weight:500">□□小 体育館改修</div>
+<div style="flex:1;position:relative;height:22px"><div style="position:absolute;top:2px;height:7px;width:57%;background:#c9d6e3;border-radius:3px"></div>
+<div style="position:absolute;top:12px;height:9px;width:45%;background:#c62828;border-radius:3px"></div></div>
+<div style="width:96px;text-align:right;font-size:12.5px"><b style="color:#c62828">9.8%</b> <span class="muted">(-2.7)</span></div><div style="width:52px"><span class="pill p-red" style="font-size:10.5px">要確認</span></div></div><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5"><div style="width:122px;font-size:12.5px;font-weight:500">△△団地 給排水</div>
+<div style="flex:1;position:relative;height:22px"><div style="position:absolute;top:2px;height:7px;width:68%;background:#c9d6e3;border-radius:3px"></div>
+<div style="position:absolute;top:12px;height:9px;width:70%;background:#005a9c;border-radius:3px"></div></div>
+<div style="width:96px;text-align:right;font-size:12.5px"><b style="color:#005a9c">15.3%</b> <span class="muted">(+0.3)</span></div><div style="width:52px"></div></div><div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5"><div style="width:122px;font-size:12.5px;font-weight:500">◯◯邸 新築</div>
+<div style="flex:1;position:relative;height:22px"><div style="position:absolute;top:2px;height:7px;width:91%;background:#c9d6e3;border-radius:3px"></div>
+<div style="position:absolute;top:12px;height:9px;width:89%;background:#d08a00;border-radius:3px"></div></div>
+<div style="width:96px;text-align:right;font-size:12.5px"><b style="color:#d08a00">19.5%</b> <span class="muted">(-0.5)</span></div><div style="width:52px"></div></div></div><div class="tag">画面イメージ（架空データ）</div></div></body></html>

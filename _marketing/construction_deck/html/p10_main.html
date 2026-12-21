@@ -1,0 +1,100 @@
+<!doctype html><html lang='ja'><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Noto Sans JP',sans-serif;color:#26313d;background:#fff;-webkit-font-smoothing:antialiased;font-size:13px}
+.win{position:relative;width:100%;height:100%;border:1px solid #c5ced8;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.chrome{height:24px;background:#e7ebf0;display:flex;align-items:center;padding:0 12px;gap:7px;flex:none}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#c3cbd4;display:block}
+.chrome b{margin-left:14px;height:14px;width:300px;border-radius:7px;background:#f6f8fa}
+.gh{height:38px;border-bottom:1px solid #e3e8ee;display:flex;align-items:center;padding:0 16px;gap:12px;flex:none;font-size:12px;color:#6b7785}
+.gh .sp{flex:1}.gh .srch{width:200px;height:24px;border:1px solid #d6dde5;border-radius:12px;display:flex;align-items:center;padding-left:8px}
+.gh .av{width:24px;height:24px;border-radius:50%;background:#a9bacb}
+.ah{padding:12px 20px 8px;display:flex;align-items:center;gap:12px;flex:none}
+.ai{width:38px;height:38px;border-radius:9px;background:#005a9c;display:flex;align-items:center;justify-content:center;flex:none}
+.bc{font-size:11px;color:#7b8794;line-height:1.3}.an{font-size:19px;font-weight:700;color:#1d2833;line-height:1.35}
+.tb{display:flex;align-items:center;gap:10px;padding:0 20px 10px;flex:none}
+.sel{height:30px;border:1px solid #cfd7e0;border-radius:4px;padding:0 10px;display:flex;align-items:center;font-size:13px;gap:18px;background:#fff}
+.ib{width:30px;height:30px;border:1px solid #cfd7e0;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.plus{width:32px;height:32px;border-radius:50%;background:#003366;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.sp{flex:1}.muted{color:#7b8794}
+table{border-collapse:collapse;width:100%}
+th{background:#f2f5f8;color:#56626e;font-weight:500;font-size:12px;text-align:left;padding:7px 10px;border-bottom:1px solid #dce3ea;border-right:1px solid #e8edf2;white-space:nowrap}
+td{font-size:13px;padding:7px 10px;border-bottom:1px solid #e8edf2;border-right:1px solid #f1f4f7;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 9px;border-radius:10px;font-size:11.5px;font-weight:500;line-height:18px}
+.p-gray{background:#eceff3;color:#56626e}.p-sky{background:#e0eefa;color:#1f5f99}.p-blue{background:#005a9c;color:#fff}
+.p-navy{background:#003366;color:#fff}.p-green{background:#e3f4ea;color:#1e7a46}.p-amber{background:#fff1d6;color:#9a6300}.p-red{background:#fde4e4;color:#b42318}
+.neg{color:#c62828;font-weight:700}.pos{color:#1e7a46}
+.tag{position:absolute;right:8px;bottom:7px;background:rgba(0,51,102,.86);color:#fff;font-size:11px;padding:2px 9px;border-radius:9px;z-index:9;letter-spacing:.02em}
+.card{border:1px solid #dfe5ec;border-radius:6px;background:#fff}
+.lbl{font-size:11px;color:#6b7785;margin-bottom:2px}.val{font-size:14px;font-weight:500}
+td{padding:7px 10px}.tag{top:33px;bottom:auto;right:296px}</style></head><body><div class="win"><div class="chrome"><i></i><i></i><i></i><b></b></div>
+<div class="gh"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#7b8794"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+</svg><span>ポータル</span><span class="sp"></span><div class="srch"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#9aa5b1"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></div><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#7b8794"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+</svg><div class="av"></div></div>
+<div style="padding:10px 20px 8px;display:flex;align-items:center;gap:12px;flex:none">
+<div class="ai" style="background:#003366"><svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+</svg></div><div><div class="bc">工事台帳　R6-0315</div>
+<div class="an">◯◯線 道路改良工事 <span class="pill p-sky" style="vertical-align:3px;margin-left:6px">施工中</span></div></div><span class="sp"></span>
+<div style="font-size:12px;color:#56626e;text-align:right;line-height:1.6">発注者 ◯◯市 建設部　工期 2026/07/01 – 2027/01/31<br>現場代理人 山本 太郎　進捗 65%　<span class="muted">単位：千円</span></div></div><div style="display:flex;gap:8px;padding:0 20px 10px;flex:none"><div class="card" style="flex:1;padding:8px 12px"><div style="font-size:12px;color:#6b7785">受注金額</div><div style="font-size:22px;font-weight:700;line-height:1.3">48,600</div></div><div class="card" style="flex:1;padding:8px 12px"><div style="font-size:12px;color:#6b7785">実行予算</div><div style="font-size:22px;font-weight:700;line-height:1.3">40,800</div></div><div class="card" style="flex:1;padding:8px 12px"><div style="font-size:12px;color:#6b7785">発注金額</div><div style="font-size:22px;font-weight:700;line-height:1.3">31,250</div></div><div class="card" style="flex:1;padding:8px 12px"><div style="font-size:12px;color:#6b7785">確定原価</div><div style="font-size:22px;font-weight:700;line-height:1.3">24,180</div></div><div class="card" style="flex:1;padding:8px 12px"><div style="font-size:12px;color:#6b7785">見込原価</div><div style="font-size:22px;font-weight:700;line-height:1.3">41,350</div></div><div style="flex:1;background:#003366;border-radius:6px;padding:8px 12px;color:#fff"><div style="font-size:12px;opacity:.85">予測粗利</div><div style="font-size:25px;font-weight:700;line-height:1.25">7,250</div><div style="font-size:11.5px;color:#ffcb05;margin-top:1px">予算時 7,800 から −550</div></div><div style="flex:1;background:#003366;border-radius:6px;padding:8px 12px;color:#fff"><div style="font-size:12px;opacity:.85">粗利率</div><div style="font-size:25px;font-weight:700;line-height:1.25">14.9%</div><div style="font-size:11.5px;color:#ffcb05;margin-top:1px">予算時 16.0% から −1.1pt</div></div></div>
+<div style="display:flex;gap:14px;padding:0 20px;flex:none"><div style="flex:1"><div style="font-size:13px;font-weight:700;margin-bottom:5px">費目別の予算と実績</div>
+<table><tr><th>費目</th><th class="num">実行予算</th><th class="num">発注金額</th><th class="num">確定原価</th><th class="num">見込原価</th><th class="num">予算差異</th><th>予算消化率</th></tr><tr style=background:#fff7f7><td style="font-weight:500">労務費<span class="pill p-red" style="margin-left:6px;font-size:10.5px">予算超過</span></td><td class="num">9,600</td><td class="num">−</td><td class="num">6,120</td><td class="num">9,950</td><td class="num neg">−350</td><td><div style="display:flex;align-items:center;gap:6px"><div style="width:90px;height:8px;background:#e8edf2;border-radius:4px"><div style="width:64%;height:8px;border-radius:4px;background:#005a9c"></div></div><span style="font-size:12px">64%</span></div></td></tr><tr><td style="font-weight:500">材料費</td><td class="num">12,400</td><td class="num">11,850</td><td class="num">8,930</td><td class="num">12,180</td><td class="num pos">+220</td><td><div style="display:flex;align-items:center;gap:6px"><div style="width:90px;height:8px;background:#e8edf2;border-radius:4px"><div style="width:72%;height:8px;border-radius:4px;background:#005a9c"></div></div><span style="font-size:12px">72%</span></div></td></tr><tr style=background:#fff7f7><td style="font-weight:500">外注費<span class="pill p-red" style="margin-left:6px;font-size:10.5px">予算超過</span></td><td class="num">16,200</td><td class="num">16,850</td><td class="num">8,240</td><td class="num">16,850</td><td class="num neg">−650</td><td><div style="display:flex;align-items:center;gap:6px"><div style="width:90px;height:8px;background:#e8edf2;border-radius:4px"><div style="width:51%;height:8px;border-radius:4px;background:#005a9c"></div></div><span style="font-size:12px">51%</span></div></td></tr><tr><td style="font-weight:500">経費</td><td class="num">2,600</td><td class="num">2,550</td><td class="num">890</td><td class="num">2,370</td><td class="num pos">+230</td><td><div style="display:flex;align-items:center;gap:6px"><div style="width:90px;height:8px;background:#e8edf2;border-radius:4px"><div style="width:34%;height:8px;border-radius:4px;background:#005a9c"></div></div><span style="font-size:12px">34%</span></div></td></tr><tr style="background:#f2f5f8;font-weight:700"><td>合計</td><td class="num">40,800</td><td class="num">31,250</td><td class="num">24,180</td><td class="num">41,350</td><td class="num neg">−550</td><td><span style="font-size:12px">59%</span></td></tr></table></div>
+<div class="card" style="width:448px;padding:8px 12px"><div style="font-size:13px;font-weight:700">予測粗利率の推移</div><svg width="420" height="170"><line x1="20" x2="410" y1="46.5" y2="46.5" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<text x="410" y="40.5" font-size="11.5" text-anchor="end" fill="#6b7785">実行予算時 16.0%</text>
+<polyline points="40,46.5 128,51.9 216,62.8 304,84.4 392,106.1" fill="none" stroke="#003366" stroke-width="3"/><circle cx="40" cy="46.5" r="4.5" fill="#003366"/><text x="40" y="36.5" font-size="12.5" text-anchor="middle" fill="#26313d" stroke="#fff" stroke-width="4" paint-order="stroke">16.0</text><circle cx="128" cy="51.9" r="4.5" fill="#003366"/><text x="128" y="41.9" font-size="12.5" text-anchor="middle" fill="#26313d" stroke="#fff" stroke-width="4" paint-order="stroke">15.9</text><circle cx="216" cy="62.8" r="4.5" fill="#003366"/><text x="216" y="52.8" font-size="12.5" text-anchor="middle" fill="#26313d" stroke="#fff" stroke-width="4" paint-order="stroke">15.7</text><circle cx="304" cy="84.4" r="4.5" fill="#003366"/><text x="304" y="74.4" font-size="12.5" text-anchor="middle" fill="#26313d" stroke="#fff" stroke-width="4" paint-order="stroke">15.3</text><circle cx="392" cy="106.1" r="4.5" fill="#003366"/><text x="392" y="96.1" font-size="12.5" text-anchor="middle" fill="#26313d" stroke="#fff" stroke-width="4" paint-order="stroke">14.9</text><text x="40" y="164" font-size="12" text-anchor="middle" fill="#6b7785">7月</text><text x="128" y="164" font-size="12" text-anchor="middle" fill="#6b7785">8月</text><text x="216" y="164" font-size="12" text-anchor="middle" fill="#6b7785">9月</text><text x="304" y="164" font-size="12" text-anchor="middle" fill="#6b7785">10月</text><text x="392" y="164" font-size="12" text-anchor="middle" fill="#6b7785">11月</text></svg></div></div>
+<div style="padding:10px 20px 0;flex:none"><div style="border-bottom:1px solid #dce3ea;display:flex"><span style="padding:6px 14px;font-size:12.5px;border-bottom:2px solid #003366;font-weight:700;color:#003366">発注履歴</span><span style="padding:6px 14px;font-size:12.5px;color:#6b7785">日報（労務費）</span><span style="padding:6px 14px;font-size:12.5px;color:#6b7785">経費</span><span style="padding:6px 14px;font-size:12.5px;color:#6b7785">請求入金</span></div>
+<table><tr><th>発注日</th><th>発注先</th><th>内容</th><th>費目</th><th class="num">金額</th><th>状態</th></tr><tr><td>11/05</td><td>△△工業㈱</td><td>路盤工 追加施工</td><td>外注費</td><td class="num">650</td><td><span class="pill p-green">請求照合済</span></td></tr><tr><td>10/28</td><td>□□建材㈱</td><td>再生砕石 RC-40</td><td>材料費</td><td class="num">1,840</td><td><span class="pill p-green">請求照合済</span></td></tr><tr><td>10/15</td><td>◇◇リース㈱</td><td>バックホウ 0.45m³ 月極</td><td>経費</td><td class="num">420</td><td><span class="pill p-amber">請求待ち</span></td></tr><tr><td>10/02</td><td>△△工業㈱</td><td>側溝敷設工</td><td>外注費</td><td class="num">4,860</td><td><span class="pill p-amber">請求待ち</span></td></tr><tr><td>09/18</td><td>◇◇リース㈱</td><td>仮設トイレ 月極</td><td>経費</td><td class="num">60</td><td><span class="pill p-green">請求照合済</span></td></tr><tr><td>09/05</td><td>□□建材㈱</td><td>U型側溝 300</td><td>材料費</td><td class="num">2,310</td><td><span class="pill p-green">請求照合済</span></td></tr></table></div><div class="tag">画面イメージ（架空データ）</div></div></body></html>
