@@ -1927,7 +1927,7 @@
                 e.preventDefault();
                 if (!f.checkValidity()) { f.reportValidity(); return; }
                 const data = Object.fromEntries(new FormData(f).entries());
-                data.catalog = '建設業界向け提案書 v1.0（建設業ページ）';
+                data.catalog = '建設業界向け提案書 v1.1（建設業ページ）';
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({ 'event': 'download_form_submit', 'catalog': data.catalog });
                 fetch('/.netlify/functions/download', {
@@ -1937,7 +1937,7 @@
                     keepalive: true
                 }).catch(function (err) { console.error('download log failed:', err); });
                 const link = document.createElement('a');
-                link.href = '../downloads/興栄コンサルタント_kintone建設業界向け提案書_v1.0.pdf';
+                link.href = '../downloads/興栄コンサルタント_kintone建設業界向け提案書_v1.1.pdf';
                 link.download = '';
                 document.body.appendChild(link);
                 link.click();
