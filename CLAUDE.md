@@ -103,7 +103,8 @@ Claude 設定側で同等の安全装置を実装している。
 
 ### Netlify 認証 / 公開状態
 
-現在は **完全公開** 状態（`netlify.toml` を 2026-05 に削除、`robots.txt` も `Allow: /` に変更、`sitemap.xml` を追加済み）。
+現在は **完全公開** 状態（Basic 認証・noindex を設定していた旧 `netlify.toml` を 2026-05 に削除、`robots.txt` も `Allow: /` に変更、`sitemap.xml` を追加済み）。
+2026-12 に、コラムの OGP 自動生成のためだけに新しい `netlify.toml`（ビルドコマンドのみ）を追加した（下記「コラムの追加」参照）。
 Basic 認証や noindex は今は無し。再度クローラーを止めたい時は `robots.txt` で `Disallow: /` にするのが最短。
 
 ---
@@ -152,6 +153,15 @@ Basic 認証や noindex は今は無し。再度クローラーを止めたい�
 ### ニュース追加
 - `news/index.html` の記事カード一覧に **新しい順** で追加
 - 日付フォーマットは既存カードに合わせる
+
+### コラムの追加（OGP・Xカードは自動）
+- `column/index.html` にカードを追加し、サムネイルを `images/column/` に置き、`column/{slug}/index.html` を作る
+- **OGP・Xカード（og:image / twitter:image = 一覧のサムネイル、summary_large_image）は Netlify のデプロイ時に自動で入る**
+  - `netlify.toml` の build.command で `scripts/build-column-ogp.js` が毎デプロイ実行される
+  - タイトルは `<title>` から「 | コラム | 株式会社興栄コンサルタント」を除いたもの、説明文は meta description を使う
+  - リポジトリの HTML には書き込まれない（本番・プレビューの配信 HTML にだけ入る）。手で og:image を書いたページはスキップされる
+  - 一覧カードのリンクは `<a href="{slug}/index.html">`、サムネイルは `<img src="../images/column/...">` の形を守る（スクリプトがこの形で読み取る）
+- 手元で結果を見たいときは、サイトを別フォルダに複製して `node scripts/build-column-ogp.js <そのフォルダ>` を実行する（リポジトリ内で実行すると HTML が書き換わる）
 
 ### 導入事例の追加
 1. `cases/index.html` に新規カード（`<article class="case-card">`）を追加

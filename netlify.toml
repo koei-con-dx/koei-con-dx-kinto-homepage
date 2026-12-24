@@ -1,0 +1,8 @@
+# Netlify 設定
+# デプロイのたびに、コラム詳細ページへ OGP・Xカード（サムネイル画像付き）を自動で書き込む。
+# 詳細は scripts/build-column-ogp.js の冒頭コメントを参照。
+# このスクリプトは失敗してもデプロイを止めない（警告を出して終了コード 0）。
+
+[build]
+  publish = "."
+  command = "node scripts/build-column-ogp.js"
